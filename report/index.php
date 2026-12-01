@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 $config = require dirname(__DIR__) . '/includes/bootstrap.php';
+require_role('admin', 'operator');
 $pdo = database($config['db']);
 
 $availableYears = array_map(
@@ -69,10 +70,10 @@ $accountCountLabel = static function (int $count): string {
         return $count . ' закрытых счетов';
     }
     if ($last === 1) {
-        return $count . ' закрытый счёт';
+        return $count . ' закрытый счет';
     }
     if ($last >= 2 && $last <= 4) {
-        return $count . ' закрытых счёта';
+        return $count . ' закрытых счета';
     }
     return $count . ' закрытых счетов';
 };

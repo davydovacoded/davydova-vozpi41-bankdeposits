@@ -3,11 +3,12 @@
 declare(strict_types=1);
 
 $config = require dirname(__DIR__) . '/includes/bootstrap.php';
+require_role('admin');
 $pdo = database($config['db']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? null)) {
-        flash('error', 'Срок действия формы истёк. Повторите попытку.');
+        flash('error', 'Срок действия формы истек. Повторите попытку.');
         redirect('/deposits/');
     }
 
@@ -22,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $statement->execute(['id_deposit' => $depositId]);
         flash(
             $statement->rowCount() === 1 ? 'success' : 'error',
-            $statement->rowCount() === 1 ? 'Вклад удалён.' : 'Вклад не найден.'
+            $statement->rowCount() === 1 ? 'Вклад удален.' : 'Вклад не найден.'
         );
     } catch (PDOException $exception) {
         if ($exception->getCode() === '23000') {

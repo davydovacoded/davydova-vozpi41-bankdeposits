@@ -3,11 +3,12 @@
 declare(strict_types=1);
 
 $config = require dirname(__DIR__) . '/includes/bootstrap.php';
+require_role('admin');
 $pdo = database($config['db']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? null)) {
-        flash('error', 'Срок действия формы истёк. Повторите попытку.');
+        flash('error', 'Срок действия формы истек. Повторите попытку.');
         redirect('/clients/');
     }
 
@@ -25,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash(
             $statement->rowCount() === 1 ? 'success' : 'error',
             $statement->rowCount() === 1
-                ? 'Клиент удалён.'
+                ? 'Клиент удален.'
                 : 'Клиент не найден.'
         );
     } catch (PDOException $exception) {

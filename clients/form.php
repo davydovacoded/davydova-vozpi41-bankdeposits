@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 $config = require dirname(__DIR__) . '/includes/bootstrap.php';
+require_role('admin');
 $pdo = database($config['db']);
 
 $clientId = positive_id($_GET['id'] ?? $_POST['id_client'] ?? null);
@@ -39,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!verify_csrf($_POST['csrf_token'] ?? null)) {
-        $errors['form'] = 'Срок действия формы истёк. Обновите страницу и повторите попытку.';
+        $errors['form'] = 'Срок действия формы истек. Обновите страницу и повторите попытку.';
     }
 
     $nameLabels = [

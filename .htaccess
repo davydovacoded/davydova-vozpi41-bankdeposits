@@ -1,6 +1,6 @@
 Options -Indexes
 
-<FilesMatch "^(\.gitignore|README\.md)$">
+<FilesMatch "^(\.gitignore|.*\.md)$">
     Require all denied
 </FilesMatch>
 

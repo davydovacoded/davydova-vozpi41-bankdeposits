@@ -19,7 +19,7 @@ function database(array $databaseConfig): PDO
     }
 
     if ($databaseConfig['password'] === 'CHANGE_ME_IN_INFINITYFREE') {
-        throw new RuntimeException('Пароль базы данных ещё не настроен.');
+        throw new RuntimeException('Пароль базы данных еще не настроен.');
     }
 
     $dsn = sprintf(

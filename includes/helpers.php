@@ -26,7 +26,7 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
-function verify_csrf(?string $token): bool
+function verify_csrf(mixed $token): bool
 {
     return is_string($token) && hash_equals(csrf_token(), $token);
 }

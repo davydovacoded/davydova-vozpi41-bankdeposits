@@ -57,7 +57,8 @@
             var visibleCount = 0;
 
             rows.forEach(function (row) {
-                var matches = query === '' || row.textContent.toLocaleLowerCase('ru').includes(query);
+                var searchValue = row.getAttribute('data-search-value') || row.textContent || '';
+                var matches = query === '' || searchValue.toLocaleLowerCase('ru').includes(query);
                 row.hidden = !matches;
                 if (matches) visibleCount += 1;
             });
@@ -100,6 +101,49 @@
         });
 
         if (searchInput) searchInput.addEventListener('input', filterRows);
+    });
+
+    var userMenu = document.querySelector('[data-user-menu]');
+    var userMenuButton = userMenu ? userMenu.querySelector('[data-user-menu-toggle]') : null;
+    var userMenuDropdown = userMenu ? userMenu.querySelector('[data-user-menu-dropdown]') : null;
+
+    if (userMenu && userMenuButton && userMenuDropdown) {
+        function closeUserMenu() {
+            userMenuDropdown.hidden = true;
+            userMenuButton.setAttribute('aria-expanded', 'false');
+        }
+
+        userMenuButton.addEventListener('click', function () {
+            var willOpen = userMenuDropdown.hidden;
+            userMenuDropdown.hidden = !willOpen;
+            userMenuButton.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!userMenu.contains(event.target)) closeUserMenu();
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !userMenuDropdown.hidden) {
+                closeUserMenu();
+                userMenuButton.focus();
+            }
+        });
+    }
+
+    document.querySelectorAll('[data-role-editor-toggle]').forEach(function (button) {
+        var editor = document.getElementById(button.getAttribute('data-role-editor-toggle'));
+        if (!editor) return;
+
+        button.addEventListener('click', function () {
+            var willOpen = editor.hidden;
+            editor.hidden = !willOpen;
+            button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (willOpen) {
+                var select = editor.querySelector('select');
+                if (select) select.focus();
+            }
+        });
     });
 
     var projectButton = document.getElementById('project-info-button');
